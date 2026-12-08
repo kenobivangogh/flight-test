@@ -1,17 +1,18 @@
-
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "flight-test-analysis"
-version = "0.1.0"
+version = "0.3.0"
 description = "Python-based flight test data processing and analysis"
 requires-python = ">=3.10"
 dependencies = [
     "numpy",
     "pandas",
-    "scipy"
+    "scipy",
+    "streamlit",
+    "plotly",
 ]
 
 [tool.setuptools.packages.find]

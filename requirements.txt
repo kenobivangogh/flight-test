@@ -1,4 +1,6 @@
-numpy==2.5.5
-pandas==3.1.2
-scipy==1.18.1
-pytest==9.2.0
+numpy
+pandas
+scipy
+pytest
+streamlit
+plotly
