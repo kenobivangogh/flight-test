@@ -3,57 +3,59 @@ case study
 
 # Flight Test Analysis
 
-A Python-based flight test data processing application developed by translating existing MATLAB workflows into Python.
+A Python-based application for processing, validating, analyzing, and comparing flight test data stored in MATLAB MAT files.
 
-## Overview
+The project transforms flight test datasets into structured Pandas DataFrames and provides statistical analysis, interactive visualization, and downloadable reports through a Streamlit dashboard.
 
-This project processes flight test datasets stored in MATLAB `.mat` files and converts available data groups into Pandas DataFrames.
-
-The application currently supports two flight datasets and preserves the original MATLAB source files for reference.
+**Version:** 1.0.0
 
 ## Features
 
-- MATLAB MAT file loading
-- Automatic variable discovery
-- MATLAB table column name extraction
-- Conversion of numerical data into Pandas DataFrames
-- Support for different flight data structures
-- Data quality validation
-- Flight data summary reports
-- Statistical analysis of flight parameters
-- Timestamp interval analysis
-- Flight dataset comparison
-- Automated flight analysis reports
-- Interactive flight data dashboard
-- Flight parameter visualization
-- Multi-parameter time-series charts
-- Flight dataset comparison
-- CSV data export
+### 1. MATLAB Data Processing
+- Load flight test data from MATLAB `.mat` files.
+- Extract data fields and their corresponding table definitions.
+- Convert numerical flight data into structured Pandas DataFrames.
+- Handle multiple flight data groups.
+- Inspect data variables, dimensions, and data types.
 
-## Supported Data Groups
+### 2. Data Validation
+- Validate DataFrame structures.
+- Detect missing and infinite values.
+- Identify duplicate column names.
+- Report dataset dimensions and numerical columns.
+- Generate validation summaries for flight data groups.
 
-| Data Group | Description |
-|---|---|
-| GPS | Ground speed, track and vertical speed |
-| IYRS | Attitude, altitude and GPS position |
-| IMU | Gyroscope and accelerometer data |
-| HVHZ | Airspeed |
-| HUCAC | Aircraft angle of attack |
-| AEGRT | Control surface positions |
-| PIDD | Pitch control PID data |
-| PIDY | Yaw control PID data |
+### 3. Flight Data Analysis
+- Calculate descriptive statistics:
+  - Count
+  - Mean
+  - Standard deviation
+  - Minimum
+  - Maximum
+  - Median
+- Analyze timestamp intervals.
+- Calculate elapsed time in the original timestamp units.
+- Detect non-increasing timestamp intervals.
+- Analyze numerical parameters across flight data groups.
 
-Data groups are loaded dynamically when available. Not all groups are present in every flight dataset.
+### 4. Flight Comparison
+- Compare common data groups between two flights.
+- Compare parameter means, minimums, and maximums.
+- Calculate differences between flight measurements.
+- Generate structured comparison results.
 
-## Technologies
+### 5. Interactive Dashboard
+The Streamlit dashboard provides three main sections:
 
-- Python
-- NumPy
-- Pandas
-- SciPy
-- Pytest
-- Streamlit
-- Plotly
+- **Overview:** Flight summaries, data group information, and parameter statistics.
+- **Flight Explorer:** Explore individual flight data groups, select parameters, visualize measurements, and inspect raw data.
+- **Flight Comparison:** Compare common measurements between Flight 1 and Flight 2 using tables and interactive charts.
+
+### 6. Report Export
+- Export flight analysis reports as CSV.
+- Export flight analysis reports as JSON.
+- Export flight comparison results as CSV.
+- Download raw flight data as CSV from the dashboard.
 
 ## Project Structure
 
@@ -61,41 +63,62 @@ Data groups are loaded dynamically when available. Not all groups are present in
 flight-test/
 ├── app/
 │   └── dashboard.py
+│
+├── scripts/
+│   ├── flight_report.py
+│   └── flight_analysis_report.py
+│
 ├── src/
 │   ├── __init__.py
 │   ├── data_loader.py
 │   ├── data_processor.py
 │   ├── table_builder.py
-│   └── data_validator.py
+│   ├── data_validator.py
 │   ├── flight_analyzer.py
-│   └── flight_comparator.py
+│   ├── flight_comparator.py
+│   └── report_exporter.py
+│
 ├── tests/
 │   ├── __init__.py
 │   ├── test_data_loader.py
 │   ├── test_table_builder.py
-│   └── test_data_validator.py
+│   ├── test_data_validator.py
 │   ├── test_flight_analyzer.py
-│   └── test_flight_comparator.py
-├── scripts/
-│   ├── flight_report.py
-│   └── flight_analysis_report.py
+│   ├── test_flight_comparator.py
+│   └── test_report_exporter.py
+│
 ├── UCUS_VERI_1.mat
 ├── UCUS_VERI_2.mat
 ├── ROTA_1.mat
 ├── ROTA_2.mat
-├── Ucus1_test.m
-├── Ucus2_test.m
+│
 ├── assignTableVariables.m
 ├── createTableFromStruct.m
 ├── processDataField.m
-├── requirements.txt
+├── Ucus1_test.m
+├── Ucus2_test.m
+│
 ├── pyproject.toml
-├── .gitignore
-├── LICENSE
-└── README.md
+├── requirements.txt
+├── README.md
+└── LICENSE
 ```
 
-Original MATLAB scripts, their accompanying text files, route datasets and the case study PDF are retained in the repository as source material and reference documentation.
+## Technologies
+
+- **Python** – Main programming language
+- **NumPy** – Numerical operations
+- **Pandas** – Data processing and tabular analysis
+- **SciPy** – MATLAB MAT file loading
+- **Streamlit** – Interactive web dashboard
+- **Plotly** – Interactive data visualization
+- **Pytest** – Automated testing
+
+## Requirements
+
+- Python 3.10 or later
+- pip
+- Git
 
 ## Installation
 
@@ -106,356 +129,120 @@ git clone https://github.com/kenobivangogh/flight-test.git
 cd flight-test
 ```
 
-Create and activate a virtual environment:
+Create a virtual environment:
 
 ```bash
-python3 -m venv .venv
+python -m venv .venv
+```
+
+Activate it:
+
+**Linux / macOS**
+
+```bash
 source .venv/bin/activate
 ```
 
-Install dependencies:
+**Windows**
 
 ```bash
+.venv\Scripts\activate
+```
+
+Install the dependencies:
+
+```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+Alternatively, install the project in editable mode:
+
+```bash
 pip install -e .
 ```
 
-## Usage
+## Running the Application
 
-Generate flight data summary reports:
+Start the Streamlit dashboard:
 
 ```bash
 streamlit run app/dashboard.py
 ```
-Run the test suite:
 
-```bash
-pytest -v
-```
+The application will open in your browser.
 
-## Development Status
+### Dashboard Sections
 
-# Flight Test Analysis
+**Overview**
 
-A Python-based flight test data processing and analysis application developed by translating existing MATLAB workflows into Python.
+Review flight summaries, available data groups, and descriptive statistics. Download analysis reports in CSV and JSON formats.
 
-## Overview
+**Flight Explorer**
 
-This project processes flight test datasets stored in MATLAB `.mat` files, converts available data groups into Pandas DataFrames, performs statistical analysis, compares flight datasets, and provides an interactive dashboard for data exploration.
+Select a flight, explore its available data groups, choose parameters, visualize measurements over time, inspect raw data, and download the selected raw dataset as CSV.
 
-The application currently supports two flight datasets and preserves the original MATLAB source files for reference.
+**Flight Comparison**
 
-## Features
+Compare common data groups and parameters between the two available flights. Review comparison statistics, visualize mean differences, and download the comparison report as CSV.
 
-- MATLAB MAT file loading
-- Automatic variable discovery
-- MATLAB table column name extraction
-- Conversion of flight data into Pandas DataFrames
-- Data quality validation
-- Flight data summary reports
-- Statistical analysis of flight parameters
-- Timestamp interval analysis
-- Flight dataset comparison
-- Interactive flight data dashboard
-- Multi-parameter time-series visualization
-- CSV data export
+## Running the Analysis Scripts
 
-## Supported Data Groups
-
-| Data Group | Description |
-|---|---|
-| GPS | Ground speed, track and vertical speed |
-| IYRS | Attitude, altitude and GPS position |
-| IMU | Gyroscope and accelerometer data |
-| HVHZ | Airspeed |
-| HUCAC | Aircraft angle of attack |
-| AEGRT | Control surface positions |
-| PIDD | Pitch control PID data |
-| PIDY | Yaw control PID data |
-
-Data groups are loaded dynamically when available. Not all groups are present in every flight dataset.
-
-## Technologies
-
-- Python
-- NumPy
-- Pandas
-- SciPy
-- Pytest
-- Streamlit
-- Plotly
-
-## Project Structure
-
-```text
-flight-test/
-├── app/
-│   └── dashboard.py
-├── src/
-│   ├── __init__.py
-│   ├── data_loader.py
-│   ├── data_processor.py
-│   ├── table_builder.py
-│   ├── data_validator.py
-│   ├── flight_analyzer.py
-│   └── flight_comparator.py
-├── scripts/
-│   ├── flight_report.py
-│   └── flight_analysis_report.py
-├── tests/
-│   ├── __init__.py
-│   ├── test_data_loader.py
-│   ├── test_table_builder.py
-│   ├── test_data_validator.py
-│   ├── test_flight_analyzer.py
-│   └── test_flight_comparator.py
-├── UCUS_VERI_1.mat
-├── UCUS_VERI_2.mat
-├── ROTA_1.mat
-├── ROTA_2.mat
-├── requirements.txt
-├── pyproject.toml
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
-Original MATLAB scripts, accompanying text files, route datasets and the case study PDF are retained as source material and reference documentation.
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/kenobivangogh/flight-test.git
-cd flight-test
-```
-
-Create and activate a virtual environment:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-pip install -e .
-```
-
-## Usage
-
-### Generate a flight data summary report
-
-```bash
-python scripts/flight_report.py
-```
-
-### Generate a flight analysis report
+Generate a flight analysis report from the command line:
 
 ```bash
 python scripts/flight_analysis_report.py
 ```
 
-### Launch the interactive dashboard
-
-```bash
-streamlit run app/dashboard.py
-```
-
-Open the local Streamlit URL displayed in the terminal, usually `http://localhost:8501`.
-
-The dashboard provides:
-- Flight overview and available data groups
-- Interactive flight parameter visualization
-- Statistical summaries
-- Comparison of common parameters between flights
-- CSV export of selected datasets
-
-Timestamp values are currently displayed in their original units.
-
-## Testing
-
-Run the test suite:
-
-```bash
-pytest -v
-```
-
-## Development Status
-
-# Flight Test Analysis
-
-A Python-based flight test data processing and analysis application developed by translating existing MATLAB workflows into Python.
-
-## Overview
-
-This project processes flight test datasets stored in MATLAB `.mat` files, converts available data groups into Pandas DataFrames, performs statistical analysis, compares flight datasets, and provides an interactive dashboard for data exploration.
-
-The application currently supports two flight datasets and preserves the original MATLAB source files for reference.
-
-## Features
-
-- MATLAB MAT file loading
-- Automatic variable discovery
-- MATLAB table column name extraction
-- Conversion of flight data into Pandas DataFrames
-- Data quality validation
-- Flight data summary reports
-- Statistical analysis of flight parameters
-- Timestamp interval analysis
-- Flight dataset comparison
-- Interactive flight data dashboard
-- Multi-parameter time-series visualization
-- CSV data export
-
-## Supported Data Groups
-
-| Data Group | Description |
-|---|---|
-| GPS | Ground speed, track and vertical speed |
-| IYRS | Attitude, altitude and GPS position |
-| IMU | Gyroscope and accelerometer data |
-| HVHZ | Airspeed |
-| HUCAC | Aircraft angle of attack |
-| AEGRT | Control surface positions |
-| PIDD | Pitch control PID data |
-| PIDY | Yaw control PID data |
-
-Data groups are loaded dynamically when available. Not all groups are present in every flight dataset.
-
-## Technologies
-
-- Python
-- NumPy
-- Pandas
-- SciPy
-- Pytest
-- Streamlit
-- Plotly
-
-## Project Structure
-
-```text
-flight-test/
-├── app/
-│   └── dashboard.py
-├── src/
-│   ├── __init__.py
-│   ├── data_loader.py
-│   ├── data_processor.py
-│   ├── table_builder.py
-│   ├── data_validator.py
-│   ├── flight_analyzer.py
-│   └── flight_comparator.py
-├── scripts/
-│   ├── flight_report.py
-│   └── flight_analysis_report.py
-├── tests/
-│   ├── __init__.py
-│   ├── test_data_loader.py
-│   ├── test_table_builder.py
-│   ├── test_data_validator.py
-│   ├── test_flight_analyzer.py
-│   └── test_flight_comparator.py
-├── UCUS_VERI_1.mat
-├── UCUS_VERI_2.mat
-├── ROTA_1.mat
-├── ROTA_2.mat
-├── requirements.txt
-├── pyproject.toml
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
-Original MATLAB scripts, accompanying text files, route datasets and the case study PDF are retained as source material and reference documentation.
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/kenobivangogh/flight-test.git
-cd flight-test
-```
-
-Create and activate a virtual environment:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-pip install -e .
-```
-
-## Usage
-
-### Generate a flight data summary report
+The project also includes:
 
 ```bash
 python scripts/flight_report.py
 ```
 
-### Generate a flight analysis report
+## Running Tests
 
-```bash
-python scripts/flight_analysis_report.py
-```
-
-### Launch the interactive dashboard
-
-```bash
-streamlit run app/dashboard.py
-```
-
-Open the local Streamlit URL displayed in the terminal, usually `http://localhost:8501`.
-
-The dashboard provides:
-- Flight overview and available data groups
-- Interactive flight parameter visualization
-- Statistical summaries
-- Comparison of common parameters between flights
-- CSV export of selected datasets
-
-Timestamp values are currently displayed in their original units.
-
-## Testing
-
-Run the test suite:
+Run the complete test suite:
 
 ```bash
 pytest -v
 ```
 
-## Development Status
+Check Python files for compilation errors:
 
-Current development version: `v0.3.0`
+```bash
+python -m compileall -q src app scripts tests
+```
 
-Implemented:
-- Core MAT file loading
-- MATLAB data field processing
-- DataFrame generation
-- Data quality validation
-- Flight data summary reports
-- Statistical flight parameter analysis
-- Timestamp interval analysis
-- Flight dataset comparison
-- Interactive Streamlit dashboard
-- Flight parameter visualization
-- CSV data export
+## Data and Timestamp Notes
 
-Planned:
-- Final application integration and documentation
-- Further analysis and usability improvements
+The project includes two flight test datasets:
+
+- `UCUS_VERI_1.mat`
+- `UCUS_VERI_2.mat`
+
+It also includes two route datasets:
+
+- `ROTA_1.mat`
+- `ROTA_2.mat`
+
+The application preserves the original timestamp values from the MATLAB datasets.
+
+Timestamp values are analyzed and displayed in their original units. They are not automatically converted into seconds because the original timestamp unit has not yet been independently confirmed.
+
+## Project Development
+
+The project was developed incrementally, progressing from core MATLAB data processing to a complete flight test analysis application.
+
+The development milestones include:
+
+- MATLAB data loading and processing
+- Flight data validation
+- Statistical analysis
+- Flight comparison
+- Interactive dashboard
+- CSV and JSON report export
 
 ## License
 
-See the `LICENSE` file for license information.
+This project is distributed under the license included in the repository. See the `LICENSE` file for details.

@@ -12,6 +12,11 @@ from src.data_loader import load_mat_file
 from src.table_builder import create_tables_from_struct
 from src.flight_analyzer import analyze_flight_tables
 from src.flight_comparator import compare_flights
+from src.report_exporter import (
+    export_analysis_csv,
+    export_analysis_json,
+    export_comparison_csv,
+)
 
 
 FLIGHT_FILES = {
@@ -114,6 +119,25 @@ if page == "Overview":
         pd.DataFrame(reports[selected_group]["parameters"]).T,
         use_container_width=True,
     )
+
+    st.subheader("Download Analysis Report")
+    export_col1, export_col2 = st.columns(2)
+
+    with export_col1:
+        st.download_button(
+            "Download Analysis CSV",
+            data=export_analysis_csv(selected_flight, reports),
+            file_name=f"{selected_flight.lower().replace(' ', '_')}_analysis.csv",
+            mime="text/csv",
+        )
+
+    with export_col2:
+        st.download_button(
+            "Download Analysis JSON",
+            data=export_analysis_json(selected_flight, reports),
+            file_name=f"{selected_flight.lower().replace(' ', '_')}_analysis.json",
+            mime="application/json",
+        )
 
 
 elif page == "Flight Explorer":
@@ -222,6 +246,13 @@ elif page == "Flight Comparison":
             comparison_df = pd.DataFrame(group_comparison).T
             st.subheader(f"{selected_group} - Comparison")
             st.dataframe(comparison_df, use_container_width=True)
+
+            st.download_button(
+                "Download Flight Comparison CSV",
+                data=export_comparison_csv(comparison),
+                file_name="flight_comparison.csv",
+                mime="text/csv",
+            )
 
             selected_parameter = st.selectbox(
                 "Select parameter to compare",
