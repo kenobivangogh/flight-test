@@ -20,6 +20,10 @@ The application currently supports two flight datasets and preserves the origina
 - Support for different flight data structures
 - Data quality validation
 - Flight data summary reports
+- Statistical analysis of flight parameters
+- Timestamp interval analysis
+- Flight dataset comparison
+- Automated flight analysis reports
 
 ## Supported Data Groups
 
@@ -54,13 +58,18 @@ flight-test/
 │   ├── data_processor.py
 │   ├── table_builder.py
 │   └── data_validator.py
+│   ├── flight_analyzer.py
+│   └── flight_comparator.py
 ├── tests/
 │   ├── __init__.py
 │   ├── test_data_loader.py
 │   ├── test_table_builder.py
 │   └── test_data_validator.py
+│   ├── test_flight_analyzer.py
+│   └── test_flight_comparator.py
 ├── scripts/
-│   └── flight_report.py
+│   ├── flight_report.py
+│   └── flight_analysis_report.py
 ├── UCUS_VERI_1.mat
 ├── UCUS_VERI_2.mat
 ├── ROTA_1.mat
@@ -108,8 +117,9 @@ Generate flight data summary reports:
 
 ```bash
 python scripts/flight_report.py
-```
 
+python scripts/flight_analysis_report.py
+```
 Run the test suite:
 
 ```bash
@@ -118,7 +128,7 @@ pytest -v
 
 ## Development Status
 
-Current development version: `v0.1.0`
+Current development version: v0.2.0
 
 Implemented:
 - Core MAT file loading
@@ -126,9 +136,12 @@ Implemented:
 - DataFrame generation
 - Data quality validation
 - Flight data summary reports
+- Statistical flight parameter analysis
+- Timestamp interval analysis
+- Flight dataset comparison
+- Automated flight analysis reports
 
 Planned:
-- Flight data analysis
 - Flight parameter visualization
 - Interactive dashboard
 
